@@ -1,11 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { ReaderComponent } from './reader/reader.component'; // 👈 importa el componente hijo
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  standalone: true,
+  imports: [ReaderComponent], 
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
-export class App {
-  protected readonly title = signal('bible-easy');
-}
+export class AppComponent {}

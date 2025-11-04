@@ -1,0 +1,10 @@
+{
+  "/api/translate": {
+    "target": "https://libretranslate.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/translate": "/translate"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<div class="reader-container vh-100 d-flex flex-column p-3">
+
+  <h2 class="text-center mb-2">{{ book | titlecase }} {{ chapter }}</h2>
+
+  <div class="controls d-flex align-items-center justify-content-center mb-2">
+
+    <select class="form-select form-select-sm me-2 w-auto" [(ngModel)]="book" (change)="onBookChange()">
+      <option *ngFor="let b of books" [value]="b">{{ b | titlecase }}</option>
+    </select>
+
+    <select class="form-select form-select-sm me-2 w-auto" (change)="findChapter()" [(ngModel)]="chapter">
+      <option *ngFor="let c of chapters" [value]="c">{{ c }}</option>
+    </select>
+
+    <select *ngIf="verses.length" class="form-select form-select-sm me-2 w-auto" [ngModel]="verse"
+      (ngModelChange)="goToVerse($event)">
+      <option *ngFor="let v of verses" [ngValue]="v.verse">{{ v.verse }}</option>
+    </select>
+
+  </div>
+
+  <div *ngIf="loading" class="text-center text-muted small">Loading...</div>
+  <div *ngIf="error" class="alert alert-danger text-center py-1 small">{{ error }}</div>
+
+  <div *ngIf="verses.length" class="bible-text flex-grow-1 shadow-sm p-2 bg-light rounded overflow-auto"
+    #scrollContainer>
+
+    <div *ngFor="let v of verses" class="verse mb-1 small p-2 rounded" [class.selected]="v.verse === verse"
+      [attr.id]="'verse-' + v.verse" (mouseup)="onTextSelect($event, v)">
+      <strong class="text-secondary">{{ v.verse }} </strong>
+      <span>{{ v.text }}</span>
+
+      <div *ngIf="showPopover && currentVerse === v.verse"
+        class="popover-custom d-flex gap-2 p-2 rounded shadow bg-white position-absolute" [style.bottom.%]="100"
+        [style.left.%]="0" [style.transform]="'translateY(-8px)'">
+        <button class="btn btn-sm btn-primary" (click)="copyText()">📋</button>
+        <button class="btn btn-sm btn-success" (click)="translateText()">🌐</button>
+        <button class="btn btn-sm btn-outline-secondary" (click)="closePopover()">✖️</button>
+      </div>
+      
+    </div>
+
+
+  </div>
+
+  <div class="nav d-flex justify-content-between mt-2">
+    <button class="btn btn-sm btn-outline-secondary px-3" (click)="prev()">⬅️</button>
+    <button class="btn btn-sm btn-outline-secondary px-3" (click)="next()">➡️</button>
+  </div>
+
+</div>

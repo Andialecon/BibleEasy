@@ -1,0 +1,181 @@
+/* Fuente moderna y agradable */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:host {
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  background-color: #fdfdfd;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Contenedor principal */
+.reader-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+  background: linear-gradient(to bottom, #ffffff, #f7f9fb);
+  box-sizing: border-box;
+}
+
+/* Título del libro y capítulo */
+.reader-container h2 {
+  font-weight: 600;
+  color: #2b2d42;
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+/* Controles: selects más compactos y elegantes */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.controls select {
+  font-size: 0.9rem;
+  border: 1px solid #d0d4da;
+  border-radius: 8px;
+  padding: 6px 8px;
+  background-color: #fff;
+  color: #333;
+  transition: all 0.2s ease;
+}
+
+.controls select:focus {
+  border-color: #5b9bd5;
+  box-shadow: 0 0 0 2px rgba(91, 155, 213, 0.25);
+  outline: none;
+}
+
+/* Texto bíblico */
+.bible-text {
+  flex-grow: 1;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 12px;
+  overflow-y: auto;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  scroll-behavior: smooth;
+}
+
+/* Efecto al hacer scroll */
+.bible-text::-webkit-scrollbar {
+  width: 6px;
+}
+.bible-text::-webkit-scrollbar-thumb {
+  background: #c7c9cc;
+  border-radius: 4px;
+}
+.bible-text::-webkit-scrollbar-thumb:hover {
+  background: #a1a4a8;
+}
+
+/* Versículos */
+.verse {
+  margin-bottom: 6px;
+}
+
+.verse strong {
+  color: #5b9bd5;
+  font-weight: 600;
+}
+
+/* Navegación */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.nav button {
+  flex: 0 0 auto;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #edf2f7;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.nav button:hover {
+  background-color: #5b9bd5;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.nav button:active {
+  transform: scale(0.95);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: nowrap; /* evita que los selects bajen de línea */
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  overflow-x: auto; /* permite scroll horizontal si no cabe */
+  scrollbar-width: none; /* oculta scrollbar en navegadores modernos */
+}
+
+.controls::-webkit-scrollbar {
+  display: none; /* oculta scrollbar en móviles y Chrome */
+}
+
+.controls select {
+  flex: 0 0 auto; /* evita que los selects se expandan */
+  font-size: 0.85rem;
+  border: 1px solid #d0d4da;
+  border-radius: 8px;
+  padding: 4px 6px;
+  background-color: #fff;
+  color: #333;
+  height: 32px;
+  min-width: 70px; /* evita que se vean demasiado pequeños */
+  max-width: 100px;
+  transition: border-color 0.2s ease;
+}
+
+.controls select:focus {
+  border-color: #5b9bd5;
+  box-shadow: 0 0 0 2px rgba(91, 155, 213, 0.2);
+  outline: none;
+}
+
+.verse {
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.verse.selected {
+  background-color: #eaf2ff;
+  border-left: 3px solid #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+  transform: scale(1.01);
+}
+
+.popover-custom {
+  z-index: 10;
+  pointer-events: auto;
+  border: 1px solid #ccc;
+}
+
+.verse {
+  position: relative; /* importante para que el popover quede relativo al versículo */
+}
+
+.popover-custom {
+  z-index: 10;
+  top: auto; /* se ajusta con bottom */
+}

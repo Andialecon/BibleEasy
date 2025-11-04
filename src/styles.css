@@ -1,1 +1,84 @@
-/* You can add global styles to this file, and also import other style files */
+/* --- Reset global --- */
+html, body, app-root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* evita doble scroll */
+  font-family: 'Helvetica', sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* --- Contenedor principal --- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* --- Contenedor del lector --- */
+.reader-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 12px;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+/* --- Título --- */
+.reader-container h2 {
+  font-size: 1.2rem;
+  text-align: center;
+  margin: 0 0 8px 0;
+}
+
+/* --- Controles (inputs, selects, botón) --- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.controls input,
+.controls select,
+.controls button {
+  flex: 1 1 45%;
+  padding: 10px;
+  font-size: 0.9rem;
+  border-radius: 6px;
+}
+
+/* --- Texto bíblico con scroll --- */
+.bible-text {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  flex: 1; /* ocupa el espacio disponible */
+}
+
+/* --- Navegación --- */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.nav button {
+  flex: 1;
+  margin: 0 5px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #007bff;
+  color: white;
+  font-size: 0.9rem;
+  border: none;
+}
